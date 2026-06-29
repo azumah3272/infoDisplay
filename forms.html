@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms Practice</title>
+    <link rel="stylesheet" href="forms.css">
+</head>
+<body>
+    <!-- Creating a futuristic, yet simple form that accepts a soldier's details...all of them, rank, number and all and checks whether if they can fly high end military grade drones -->
+    <form action="get">
+        <div class="form-header">
+            <p class="eyebrow">Mission Intake</p>
+            <h1>Soldier qualification details</h1>
+            <p class="subtext">Share rank, ID, and drone readiness for a smooth authorization workflow.</p>
+        </div>
+        <hr class="divider">
+        <div class="field">
+            <label for="rank">Rank</label>
+            <select id="rank" name="rank" required>
+                <option value="">Select a rank</option>
+                <option value="Private">Private</option>
+                <option value="Corporal">Corporal</option>
+                <option value="Sergeant">Sergeant</option>
+                <option value="Lieutenant">Lieutenant</option>
+                <option value="Captain">Captain</option>
+                <option value="Major">Major</option>
+                <option value="Colonel">Colonel</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="number">Soldier Number</label>
+            <input type="text" id="number" name="number" placeholder="e.g. 428731" required>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="canFly" name="canFly">
+            <label for="canFly">Can you fly high-end military grade drones?</label>
+        </div>
+        <button type="submit"><span>Authorize Mission</span></button>
+        <p class="form-note">Completing this form helps validate clearance before deployment.</p>
+    </form>
+</body>
+</html>

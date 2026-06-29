@@ -1,0 +1,221 @@
+/* design elements */
+:root {
+  color-scheme: dark;
+  --bg: #121721;
+  --surface: #1d2635;
+  --surface-soft: #232f43;
+  --text: #e8ecf5;
+  --muted: #95a3c0;
+  --tertiary: #7d8aff;
+  --border: rgba(125, 138, 255, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at top, rgba(125, 138, 255, 0.12), transparent 30%),
+    linear-gradient(180deg, #0d1321 0%, #101824 60%, #121821 100%);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(125, 138, 255, 0.12), transparent 18%),
+    radial-gradient(circle at 80% 10%, rgba(112, 211, 255, 0.08), transparent 16%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+form {
+  width: min(100%, 440px);
+  background: linear-gradient(180deg, rgba(28, 40, 66, 0.98), rgba(21, 30, 50, 0.98));
+  border: 1px solid rgba(125, 138, 255, 0.18);
+  border-radius: 28px;
+  padding: 36px 32px;
+  box-shadow: 0 30px 80px rgba(3, 10, 23, 0.38);
+  display: grid;
+  gap: 24px;
+}
+
+.form-header {
+  display: grid;
+  gap: 10px;
+}
+
+.form-header .eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(125, 138, 255, 0.95);
+}
+
+.form-header h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  color: white;
+}
+
+.form-header .subtext {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.divider {
+  border: none;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0;
+}
+
+form label {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.field {
+  display: grid;
+  gap: 12px;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.checkbox-group label {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text);
+  padding: 14px 16px;
+  outline: none;
+  font-size: 0.98rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  caret-color: var(--tertiary);
+}
+
+input[type="text"]::placeholder {
+  color: rgba(232, 236, 245, 0.45);
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--tertiary);
+  box-shadow: 0 0 0 4px rgba(125, 138, 255, 0.14);
+}
+
+input[type="text"]:focus-visible,
+select:focus-visible,
+button:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: none;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  position: relative;
+  padding-right: 44px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text) 50%),
+    linear-gradient(135deg, var(--text) 50%, transparent 50%);
+  background-position: calc(100% - 18px) center;
+  background-size: 8px 8px;
+  background-repeat: no-repeat;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--tertiary);
+  width: 20px;
+  height: 20px;
+}
+
+input[type="checkbox"]:focus-visible {
+  box-shadow: 0 0 0 3px rgba(125, 138, 255, 0.24);
+  border-radius: 4px;
+}
+
+button,
+input[type="submit"] {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #7d8aff, #5f72ff);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+}
+
+button span {
+  position: relative;
+}
+
+button::after {
+  content: "→";
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 28px rgba(125, 138, 255, 0.2);
+}
+
+button:hover::after {
+  transform: translateX(3px);
+}
+
+.form-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+@media (max-width: 420px) {
+  form {
+    padding: 28px 22px;
+  }
+}
+
